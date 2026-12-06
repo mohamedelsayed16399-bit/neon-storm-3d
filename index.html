@@ -250,7 +250,8 @@ const UPS=[["🔫","ضرر +٣٥٪",()=>P.dmg*=1.35],["⚡","سرعة ضرب +٣
  ["💥","طلقات تخترق الأعداء",()=>P.pierce+=1],["🎯","ضربات قاضية +١٥٪",()=>P.crit+=.15],
  ["🧲","شظايا قاتلة عند الضرب",()=>P.flak+=2],["💨","اندفاع أسرع +٣٠٪",()=>P.dashMax*=.7],
  ["🌀","شفرات بتدور حواليك",()=>P.orb=Math.min(6,P.orb+2)],["🧛","شفاء مع كل قتلة",()=>P.steal+=1.5],
- ["🛡️","درع بعد الاندفاع",()=>P.dshield+=.6],["🧲","مغناطيس جواهر أقوى",()=>P.mag+=4]];
+ ["🛡️","درع بعد الاندفاع",()=>P.dshield+=.6],["🧲","مغناطيس جواهر أقوى",()=>P.mag+=4],
+ ["🌈","نيون مضاعف: ضرر وسرعة +١٥٪",()=>{P.dmg*=1.15;P.spd*=1.15}]];
 function showUp(){state="up";SFX.up();const c=$("cards");c.innerHTML="";
  [...UPS].sort(()=>Math.random()-.5).slice(0,3).forEach(u=>{const b=document.createElement("button");b.className="card";b.innerHTML="<b>"+u[0]+"</b>"+u[1];
   b.onclick=()=>{u[2]();$("up").classList.remove("on");nextLevel();state="play"};c.appendChild(b)});
