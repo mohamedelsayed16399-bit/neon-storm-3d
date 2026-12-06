@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="description" content="عاصفة النيون - Neon Storm 3D — مشروع عربي في المتصفح (لعبة 3D)">
@@ -47,8 +48,18 @@ canvas{display:block;position:fixed;inset:0}
 body.touch #stick,body.touch #dash{display:block}
 #pause{position:fixed;top:10px;left:calc(50% + 40px);z-index:6;background:#12062a;border:1px solid #0ff6;border-radius:20px;color:#fff;font-size:16px;padding:4px 12px;font-family:inherit;display:none;pointer-events:auto}
 </style>
+<style>/* muse sim-fix #2: loading screen (pure CSS, no external assets) */
+#muse-loader{position:fixed;inset:0;z-index:99999;background:#0b1020;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:Tahoma,Arial,sans-serif;text-align:center;padding:20px}
+#muse-loader .muse-spin{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:#ffd35a;animation:muse-spin .9s linear infinite}
+#muse-loader .muse-t{font-size:18px;font-weight:700}
+#muse-loader .muse-s{font-size:13px;opacity:.75}
+@keyframes muse-spin{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
+<div id="muse-loader" role="status" aria-label="جارٍ التحميل"><div class="muse-spin"></div><div class="muse-t">جارٍ التحميل…</div><div class="muse-s">أول مرة يحتاج إنترنت لتحميل مكتبات 3D</div></div>
+<script>window.__museHideLoader=function(){var e=document.getElementById('muse-loader');if(e)e.style.display='none';};setTimeout(window.__museHideLoader,20000);</script>
+
 <div id="hud"><div><div id="hpw"><div id="hp"><i></i><em id="hpt"></em></div></div><div id="combo"></div></div><div class="r"><div id="lv"></div><div id="sc"></div></div></div>
 <div id="msg"></div><div id="sub"></div>
 <div id="vig"></div><div id="lowhp"></div>
@@ -62,7 +73,7 @@ body.touch #stick,body.touch #dash{display:block}
 <div class="ov" id="over"><h1 style="color:#f55;text-shadow:0 0 24px #f00">انتهت اللعبة</h1><p id="fin"></p><button class="btn2" id="achb2">🏅 الإنجازات</button> <button class="btn" id="again">العب تاني</button></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
-import * as THREE from "three";
+async function __museBoot(){const THREE=await import("three");
 const $=id=>document.getElementById(id);
 const AR=n=>Math.round(n).toLocaleString("ar-EG",{useGrouping:false});
 const R=(a,b)=>a+Math.random()*(b-a);
@@ -430,7 +441,8 @@ window.SC=scene;window.G={ST:()=>ST,AH:()=>AH,chk:chkAch,over:()=>gameOver(),bla
  spawn:t=>spawn(t),cheat(){if(P){P.dmg=500;P.hp=P.max=9999}},start:()=>$("go").click(),
  pick:()=>{const b=document.querySelector(".card");b&&b.click()},stand(x,z){P.x=x;P.z=z},
  kill(){enemies.forEach(e=>e.hp=0)},sethp(v){P.hp=v;P.inv=0},hitme(d){P.inv=0;hurt(d)},jump(n){enemies.forEach(e=>scene.remove(e.grp));enemies=[];toSpawn=[];level=n-1;nextLevel()}};
-requestAnimationFrame(frame);
+requestAnimationFrame(frame);if(window.__museHideLoader)window.__museHideLoader();}
+if(document.readyState==='complete')__museBoot();else addEventListener('load',__museBoot);
 </script>
 <!-- muse-fix: localStorage export/import -->
 <div style="margin:12px;text-align:center">

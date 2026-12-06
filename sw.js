@@ -3,7 +3,7 @@
 // (Three.js 0.160.0) بتتخزن runtime بعد أول تحميل وتتقدم cache-first بعد كده،
 // فاللعبة تشتغل أوفلاين بعد أول مرة. أول مرة يحتاج إنترنت.
 // إصلاح 2026-12-06: إضافة تخزين runtime للـCDN (كان الأوفلاين بيفشل رغم ادعاء PWA) + رفع إصدار الكاش.
-const CACHE = 'neon-storm-3d-v4';
+const CACHE = 'neon-storm-3d-v5';
 const CDN_CACHE = 'neon-storm-3d-cdn-v1';
 const KEEP = [CACHE, CDN_CACHE];
 const CORE = ['./', './index.html'];
